@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حسابداری بلوک سبک نساجی</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#c2410c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -200,7 +200,7 @@ main>.grid,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!impo
 :root .grid .tile{aspect-ratio:1/1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 8px;text-align:center;border-radius:22px;background:var(--card)!important;border:1px solid var(--line)!important;border-top:6px solid hsl(var(--h) 62% 50%)!important;box-shadow:var(--sh);cursor:pointer;transition:transform .15s,box-shadow .2s}
 :root .grid .tile:hover{transform:translateY(-3px);box-shadow:0 16px 30px -14px hsl(var(--h) 60% 40%/.55)}
 .tile .tn{font-size:clamp(12px,3.2vw,15px);font-weight:700;color:hsl(var(--h) 60% 40%);background:hsl(var(--h) 70% 50%/.14);padding:3px 12px;border-radius:999px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
-:root[data-theme="dark"] .tile .tn,:root:not([data-theme="light"]) .tile .tn{color:hsl(var(--h) 75% 72%)}
+:root[data-theme="dark"] .tile .tn{color:hsl(var(--h) 75% 72%)}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile .tn{color:hsl(var(--h) 75% 72%)}}
 .tile b{font-size:clamp(14px,4.2vw,20px);font-weight:800;line-height:1.4;color:var(--ink);word-break:break-word}
 .tile b.e{color:var(--mute);font-weight:500}
 .tile .tm{font-size:clamp(11px,2.8vw,13px);color:var(--mute);font-weight:500}
@@ -254,6 +254,52 @@ main>.grid,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!impo
 .cal .cg button.td{border-color:var(--ac);color:var(--ac);font-weight:700}
 .cal .cg button.p,.cal .cg button.p.td{color:#fff}
 .cal .cf{display:flex;gap:8px;margin-top:12px}.cal .cf button{flex:1}
+
+/* v17: ارتقای ظاهر موبایل */
+.tile .uc{display:none!important}
+:root .grid .tile.it{aspect-ratio:auto;justify-content:flex-start;gap:6px;min-height:0;overflow:visible}
+.tile.it b{font-size:clamp(13px,3.9vw,17px);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;width:100%}
+.tile .kv{display:flex;flex-direction:column;align-items:center;width:100%;line-height:1.3;border-top:1px dashed var(--line);padding-top:5px}
+.tile .kv small{font-size:clamp(10px,2.7vw,12px);color:var(--mute);font-weight:500}
+.tile .kv em{font-style:normal;display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;font-weight:800;font-size:clamp(12px,3.4vw,15px)}
+.tile .kv em i{font-style:normal;white-space:nowrap}
+.tile .kv em u{text-decoration:none;font-weight:600;font-size:.82em;color:var(--mute);align-self:center}
+.tile .tn{color:hsl(var(--h) 75% 26%)}
+@media(min-width:900px){.tile .kv small{font-size:13px}.tile .kv em{font-size:18px}.tile.it b{font-size:20px}}
+@media(min-width:900px){header{margin-right:0!important}main{margin-right:0!important}}
+@media(max-width:700px){
+  main{padding:14px 12px}
+  nav#nav button{flex:1 1 0;min-width:0;font-size:11px}
+  nav#nav button i{width:100%;max-width:46px}
+  .grid{gap:9px}
+  :root .grid .tile:not(.it){aspect-ratio:auto;min-height:112px;padding:14px 6px 12px;gap:6px}
+  :root .grid .tile.it{padding:10px 5px;border-radius:18px;border-top-width:5px}
+  .tile .tn{font-size:12px;padding:2px 10px}
+  .ov{place-items:end center;padding:0}
+  .md{width:100%;max-height:90vh;border-radius:24px 24px 0 0;border-top-width:6px;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+  .md>.t:first-child{position:sticky;top:-14px;background:var(--card);z-index:3;padding:6px 0 8px}
+  .cal{width:100%}
+  .unit-seg{grid-template-columns:repeat(4,1fr)}.unit-seg button{padding:10px 2px;font-size:13px}
+  .tw{overflow:visible}
+  .tb,.tb tbody,.tb tr,.tb td{display:block;width:100%}
+  .tb{background:none!important;border:0!important;box-shadow:none}
+  .tb thead{display:none}
+  .tb tr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:10px;box-shadow:var(--sh)}
+  .tb tr:hover td{background:none}
+  .tb td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0!important;padding:4px 0!important;text-align:right;white-space:normal!important}
+  .tb td::before{content:attr(data-l);flex:none;color:var(--mute);font-size:12px;font-weight:600}
+  .tb td:first-child{font-size:16px;font-weight:800;padding-bottom:6px!important}
+  .tb td:first-child::before,.tb td:last-child::before{display:none}
+  .tb td:last-child{flex-wrap:wrap;padding-top:8px!important}
+  .tb td:last-child button{flex:1 1 28%;margin:0;padding:9px 4px;font-size:13px}
+  .tb td:last-child button.p{flex:1 1 100%;padding:11px;font-size:14px}
+  .tb td:empty{display:none}
+  .cd.sc .bar button{flex:1 1 28%;padding:8px 4px;font-size:13px}
+  .fbar .g2{grid-template-columns:1fr}
+  .fbar .bar button{flex:1}
+  main:has(>.tiles){display:flex;flex-direction:column}
+  .tiles{position:static;order:-1;padding:0;margin:0 0 12px;bottom:auto}
+}
 </style>
 </head>
 <body>
@@ -342,15 +388,15 @@ function rG(gi){
   var h='<button data-a="bk" style="margin-bottom:10px">→ بازگشت به گروه‌ها</button><div class="cd gc" style="--h:'+(gi*40+15)+'"><div class="lbl" style="margin-top:0">نام گروه ('+fa(cd(gi*10+10))+'–'+fa(cd(gi*10+18))+')</div><input data-gn="'+gi+'" value="'+esc(g.name)+'" placeholder="مثلاً بلوک سقفی"></div><div class="grid">';
   g.items.slice(0,9).forEach(function(it,ii){
     var c=gi*10+10+ii,m=S.meta[c]||{},sn=stockNow(c),nm=it.trim();
-    h+='<button class="tile" style="--h:'+(ii*40+15)+'" data-a="toggle-item" data-code="'+c+'"><span class="uc">'+un(c)+'</span><span class="tn">'+fa(cd(c))+'</span><b class="'+(nm?"":"e")+'">'+esc(nm||"بدون نام")+'</b><span class="tm">'+(sn!=null?"موجودی: "+qf(sn)+" "+un(c):"موجودی ثبت نشده")+'</span><span class="tp">'+(m.p!=null?money(m.p)+" تومان / "+un(c):"قیمت ثبت نشده")+'</span></button>';
+    h+='<button class="tile it" style="--h:'+(ii*40+15)+'" data-a="toggle-item" data-code="'+c+'"><span class="tn">'+fa(cd(c))+'</span><b class="'+(nm?"":"e")+'">'+esc(nm||"بدون نام")+'</b><span class="kv"><small>موجودی</small><em>'+(sn!=null?'<i>'+qn(sn)+'</i><u>'+un(c)+'</u>':'<i>—</i>')+'</em></span><span class="kv"><small>قیمت هر '+un(c)+'</small><em>'+(m.p!=null?'<i>'+qn(m.p)+'</i>':'<i>—</i>')+'</em></span></button>';
   });
-  h+='</div>';
+  h+='</div><div class="m" style="text-align:center;margin-top:10px">قیمت‌ها به تومان است</div>';
   if(o>=0&&Math.floor(o/10)-1===gi&&o%10<9){
     var ii2=o%10,m2=S.meta[o]||{},sn2=stockNow(o),ac=avgCost(o);
     h+='<div class="ov"><div class="md" style="--h:'+(ii2*40+15)+'"><div class="t" style="margin-bottom:6px"><span class="who"><span class="tn2">'+fa(cd(o))+'</span><b style="font-size:19px">'+esc(g.items[ii2].trim()||"کالای بدون نام")+'</b></span><button data-a="toggle-item" data-code="'+o+'">✕ بستن</button></div>'
     +'<div class="g2" style="margin:10px 0"><div class="st"><span class="m">موجودی فعلی</span><b>'+(sn2!=null?qf(sn2)+" "+un(o):"—")+'</b></div><div class="st"><span class="m">فروخته‌شده</span><b>'+qf(sold(o))+' '+un(o)+'</b></div></div>'
     +'<div class="m" style="margin-bottom:6px">میانگین بهای خرید: '+(ac!=null?money(ac):"ثبت نشده")+' · سود واحد: '+(m2.p!=null&&ac!=null?money(+m2.p-ac):"—")+' · پرتی: '+fa(m2.w||0)+'</div>'
-    +'<div class="lbl">واحد سنجش</div><div class="unit-seg">'+[["عدد","عدد"],["متر","متر"],["تن","تن (۱۰۰۰ کیلوگرم)"],["سرویس","سرویس"]].map(function(u){return'<button type="button" class="'+(un(o)===u[0]?"p":"")+'" data-a="setunit" data-code="'+o+'" data-u="'+u[0]+'">'+u[1]+'</button>'}).join("")+'</div>'
+    +'<div class="lbl">واحد سنجش</div><div class="unit-seg">'+[["عدد","عدد"],["متر","متر"],["تن","تن"],["سرویس","سرویس"]].map(function(u){return'<button type="button" class="'+(un(o)===u[0]?"p":"")+'" data-a="setunit" data-code="'+o+'" data-u="'+u[0]+'">'+u[1]+'</button>'}).join("")+'</div><div class="m" style="margin:-2px 0 6px">تن = هزار کیلوگرم</div>'
     +'<div class="lbl">نام کالا</div><input data-ii="'+gi+','+ii2+'" value="'+esc(g.items[ii2])+'" placeholder="نام کالا">'
     +'<div class="g2"><div><div class="lbl">مقدار اولیه ('+un(o)+')</div><input data-mq="'+o+'" inputmode="decimal" value="'+(m2.q==null?"":m2.q)+'"></div><div><div class="lbl">قیمت فروش هر '+un(o)+' (تومان)</div><input data-mp="'+o+'" inputmode="numeric" value="'+(m2.p==null?"":m2.p)+'"></div></div>'
     +'<div class="g2"><div><div class="lbl">بهای خرید موجودی اولیه (تومان)</div><input data-mcost="'+o+'" inputmode="numeric" value="'+(m2.cost==null?"":m2.cost)+'" placeholder="برای محاسبه سود"></div><div><div class="lbl">حداقل موجودی برای هشدار</div><input data-mmin="'+o+'" inputmode="numeric" value="'+(m2.min==null?"":m2.min)+'" placeholder="مثلاً ۱۰۰"></div></div>'
@@ -1468,6 +1514,27 @@ function installHTML(){
   return'<h2>نصب روی گوشی</h2><div class="cd">'+(DEFER?'<button class="p" data-a="pwa-install" style="width:100%">نصب برنامه روی این دستگاه</button>':'<div class="m"><b>اندروید (Chrome):</b> منوی ⋮ ← «Install app» یا «افزودن به صفحه اصلی».<br><b>آیفون (Safari):</b> دکمه اشتراک‌گذاری ← «Add to Home Screen».</div>')+'</div>';
 }
 main.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.a==="pwa-install"){e.stopImmediatePropagation();if(DEFER){DEFER.prompt();DEFER=null}}},true);
+/* ---- v17 ---- */
+function qn(q){q=+q;if(!isFinite(q))return"—";try{return new Intl.NumberFormat("fa-IR",{maximumFractionDigits:3}).format(q)}catch(e){return qf(q)}}
+function labelTables(){document.querySelectorAll("table.tb").forEach(function(t){if(t.dataset.lb)return;var hs=[].map.call(t.querySelectorAll("thead th"),function(h){return h.textContent.trim()});t.querySelectorAll("tbody tr").forEach(function(r){[].forEach.call(r.children,function(td,i){td.setAttribute("data-l",hs[i]||"")})});t.dataset.lb="1"})}
+new MutationObserver(labelTables).observe(main,{childList:true,subtree:true});
+function installHTML(){
+  if(!/^https?:/.test(location.protocol))return"";
+  if(isStandalone())return'<h2>نصب روی گوشی</h2><div class="cd">✅ برنامه روی این دستگاه نصب شده است.</div>';
+  return'<h2>نصب روی گوشی</h2><div class="cd">'+(DEFER?'<button class="p" data-a="pwa-install" style="width:100%">نصب برنامه روی این دستگاه</button>':'<div class="m"><b>اندروید (Chrome):</b> منوی ⋮ ← «Install app» (نصب برنامه). گزینه «Add to Home screen» اگر فقط میانبر ساخت، «Install» را انتخاب کن.<br><b>آیفون (Safari):</b> دکمه اشتراک‌گذاری ← «Add to Home Screen».</div>')+'<button data-a="pwa-check" style="width:100%;margin-top:8px">بررسی آمادگی نصب</button><div id="pwares" class="m" style="margin-top:8px;line-height:2"></div></div>';
+}
+async function pwaCheck(){
+  var el=gi("pwares");if(!el)return;var o=[];function ok(t,v){o.push((v?"✅ ":"❌ ")+t)}
+  el.textContent="در حال بررسی…";
+  ok("آدرس https",location.protocol==="https:"||location.hostname==="localhost");
+  try{var r=await fetch("manifest.json",{cache:"no-store"});ok("فایل manifest.json",r.ok);var m=await r.json();ok("نام برنامه و start_url",!!m.name&&!!m.start_url);
+    for(var k=0;k<(m.icons||[]).length;k++){var ic=m.icons[k];try{var ri=await fetch(ic.src,{cache:"no-store"});ok("آیکون "+ic.sizes+" ("+ic.src+")",ri.ok)}catch(e){ok("آیکون "+ic.sizes,false)}}
+  }catch(e){ok("فایل manifest.json (باز نشد)",false)}
+  try{var rg=await navigator.serviceWorker.getRegistration();ok("سرویس‌ورکر ثبت شده",!!rg);ok("سرویس‌ورکر فعال",!!(rg&&rg.active))}catch(e){ok("سرویس‌ورکر",false)}
+  ok("Chrome اعلام کرد قابل نصب است",!!DEFER);
+  el.innerHTML=o.join("<br>")+(DEFER?"":"<br><span class='m'>اگر همه ✅ هستند و آخری ❌ است، یک بار صفحه را ببندید و دوباره باز کنید و ۳۰ ثانیه صبر کنید. اگر مورد ❌ دیگری هست، آن فایل روی گیت‌هاب نیست.</span>");
+}
+main.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.a==="pwa-check"){e.stopImmediatePropagation();pwaCheck()}},true);
 var openItem=-1;
 main.addEventListener("click",function(e){if(e.target.classList&&e.target.classList.contains("ov")){openItem=-1;rG(cur);e.stopImmediatePropagation()}},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&tab==="p"&&cur>=0&&openItem>=0){openItem=-1;rG(cur)}});
