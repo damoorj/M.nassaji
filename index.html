@@ -1537,25 +1537,34 @@ async function pwaCheck(){
 }
 main.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.a==="pwa-check"){e.stopImmediatePropagation();pwaCheck()}},true);
 /* ---- اشتراک‌گذاری پشتیبان ---- */
+var SHN=0,SHI=[];try{SHN=+(localStorage.getItem("shm")||0)||0}catch(e){}
 async function shareBackup(){
-  var msg=gi("bkmsg"),name="backup-block-nassaji-"+today().replace(/\//g,"-")+".json",txt=JSON.stringify(S),c=[],info=[];
-  info.push("share="+(navigator.share?1:0));info.push("canShare="+(navigator.canShare?1:0));info.push("https="+(window.isSecureContext?1:0));
-  try{c.push(new File([txt],name,{type:"application/json"}));c.push(new File([txt],name.replace(/\.json$/,".txt"),{type:"text/plain"}))}catch(e){info.push("File="+(e&&e.name))}
-  for(var i=0;i<c.length;i++){
-    var ok=false;
-    try{ok=!!(navigator.canShare&&navigator.canShare({files:[c[i]]}))}catch(e){info.push("can"+i+"err="+(e&&e.name))}
-    info.push("can"+i+"="+(ok?1:0));
-    if(!ok)continue;
-    try{
-      await navigator.share({files:[c[i]],title:"پشتیبان حسابداری بلوک سبک نساجی",text:"فایل پشتیبان "+today()});
-      if(msg)msg.textContent=i?"✅ فایل با پسوند txt ارسال شد (مرورگر پسوند json را اجازه نمی‌دهد). برای بازیابی، همان فایل را انتخاب کن.":"✅ فایل پشتیبان ارسال شد.";return;
-    }catch(e){if(e&&e.name==="AbortError")return;info.push("share"+i+"err="+(e&&e.name))}
+  var msg=gi("bkmsg"),name="backup-block-nassaji-"+today().replace(/\//g,"-"),txt=JSON.stringify(S);
+  if(!SHI.length){var ua=navigator.userAgent||"",mm=ua.match(/Android [\d.]+; ([^)]*)\).*Chrome\/([\d.]+)/);SHI.push(mm?("گوشی="+mm[1].trim()+" Chrome="+mm[2]):("ua="+ua.slice(0,70)))}
+  var M=[
+    {n:"txt",f:function(){return new File([txt],name+".txt",{type:"text/plain"})},d:function(f){return{files:[f]}}},
+    {n:"json",f:function(){return new File([txt],name+".json",{type:"application/json"})},d:function(f){return{files:[f]}}},
+    {n:"txt+متن",f:function(){return new File([txt],name+".txt",{type:"text/plain"})},d:function(f){return{files:[f],title:"پشتیبان حسابداری بلوک سبک نساجی",text:"فایل پشتیبان "+today()}}}
+  ];
+  var k=SHN%M.length,mt=M[k];
+  try{
+    var f=mt.f(),dt=mt.d(f);
+    if(!(navigator.share&&navigator.canShare&&navigator.canShare(dt)))throw{name:"CannotShare"};
+    await navigator.share(dt);
+    try{localStorage.setItem("shm",String(k))}catch(e){}
+    SHN=k;SHI=[];if(msg)msg.textContent="✅ فایل پشتیبان ارسال شد"+(k!==1?" (با پسوند txt؛ برای بازیابی همان را انتخاب کن).":".");return;
+  }catch(e){
+    if(e&&e.name==="AbortError"){try{localStorage.setItem("shm",String(k))}catch(x){}SHN=k;return}
+    SHI.push("روش"+(k+1)+"("+mt.n+")="+(e&&e.name))
   }
-  try{downloadText(name,txt,"application/json");if(msg)msg.textContent="اشتراک‌گذاری انجام نشد و فایل دانلود شد. اطلاعات فنی: "+info.join(" ")}catch(e){if(msg)msg.textContent="❌ ساخت فایل پشتیبان ممکن نشد. "+info.join(" ")}
+  SHN=k+1;
+  if(SHN<M.length){if(msg)msg.textContent="روش "+(k+1)+" کار نکرد. دوباره همین دکمه را بزن تا روش بعدی امتحان شود ("+(SHN+1)+" از "+M.length+"). "+SHI.join(" ");return}
+  SHN=0;try{downloadText(name+".json",txt,"application/json");if(msg)msg.textContent="اشتراک‌گذاری انجام نشد و فایل دانلود شد. اطلاعات فنی: "+SHI.join(" ")}catch(e){if(msg)msg.textContent="❌ ساخت فایل پشتیبان ممکن نشد. "+SHI.join(" ")}
+  SHI=[];
 }
 main.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.a==="backup-share"){e.stopImmediatePropagation();shareBackup()}},true);
 /* ---- نسخه و به‌روزرسانی برنامه ---- */
-var APP_VER="۲۰",_ih=installHTML;
+var APP_VER="۲۱",_ih=installHTML;
 installHTML=function(){return _ih()+'<div class="cd" style="margin-top:10px"><div class="m">نسخه برنامه: '+APP_VER+'</div><button data-a="app-update" style="width:100%;margin-top:6px">به‌روزرسانی برنامه (اطلاعات شما پاک نمی‌شود)</button><div class="m" style="margin-top:6px">اگر نسخه جدید روی گیت‌هاب گذاشته‌ای ولی تغییری نمی‌بینی، این دکمه را بزن.</div></div>'};
 async function appUpdate(){try{if(navigator.serviceWorker){var rs=await navigator.serviceWorker.getRegistrations();for(var i=0;i<rs.length;i++)await rs[i].unregister()}if(window.caches){var ks=await caches.keys();for(var j=0;j<ks.length;j++)await caches.delete(ks[j])}}catch(e){}location.reload()}
 main.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.a==="app-update"){e.stopImmediatePropagation();b.textContent="در حال به‌روزرسانی…";appUpdate()}},true);
