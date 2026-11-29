@@ -569,6 +569,7 @@ function rC(){
   var e=ced||{},h='<div class="bar"><button class="p" data-a="fc" style="flex:1">'+(ced?"ویرایش مشتری":"+ افزودن مشتری")+'</button></div><div class="cd" id="cf"'+(ced?"":" hidden")+'>'
   +'<div class="lbl" style="margin-top:0">نام مشتری</div><input id="cn" value="'+esc(e.name||"")+'"><div class="lbl">موبایل</div><input id="cp" inputmode="tel" value="'+esc(e.phone||"")+'"><div class="lbl">آدرس</div><input id="ca" value="'+esc(e.addr||"")+'"><div class="lbl">توضیحات</div><input id="cm" value="'+esc(e.note||"")+'">'
   +'<h2 style="margin-top:18px">مانده حساب قبلی</h2><div class="m">اگر مشتری از قبل حساب داشته، این مبلغ در مانده فعلی او لحاظ می‌شود.</div><div class="g2"><div><div class="lbl">نوع مانده</div><select id="copen-type"><option value="none" '+(!(+e.openingBalance) ? 'selected' : '')+'>بدون مانده</option><option value="debit" '+((+e.openingBalance)>0 ? 'selected' : '')+'>بدهکار (به ما بدهکار است)</option><option value="credit" '+((+e.openingBalance)<0 ? 'selected' : '')+'>بستانکار (اعتبار مشتری)</option></select></div><div><div class="lbl">مبلغ قبلی (تومان)</div><input id="copen-amount" inputmode="numeric" value="'+(Math.abs(+e.openingBalance||0)||"")+'" placeholder="مثلاً ۵۰۰۰۰۰"></div></div>'
+  +'<div class="lbl">دلیل بدهی یا مانده قبلی (اختیاری)</div><input id="copen-reason" maxlength="200" value="'+esc(e.openingReason||"")+'" placeholder="مثلاً خرید بلوک در تیرماه، چک برگشتی">'
   +'<div class="m" id="ce" style="color:var(--red);margin-top:6px"></div><div class="bar" style="margin:8px 0 0"><button class="p" data-a="ac" style="flex:1">'+(ced?"ذخیره تغییرات":"افزودن")+'</button>'+(ced?'<button data-a="cc">انصراف</button>':"")+'</div></div>'
   +'<div class="bar"><input id="cs" type="search" value="'+esc(cq)+'" placeholder="جستجو بین مشتریان (نام، موبایل، آدرس)" autocomplete="off"></div><div id="cl"></div><div style="height:90px"></div>';
   var nd=0,nc=0;S.customers.forEach(function(c){var d=custDue(c.id);if(d>0)nd++;if(d<0)nc++});
@@ -798,7 +799,7 @@ main.addEventListener("click",function(e){
     if(openAmount<0){gi("ce").textContent="مبلغ مانده قبلی نمی‌تواند منفی باشد.";return}
     if(openType==="none"&&openAmount>0){gi("ce").textContent="برای مبلغ قبلی، نوع بدهکار یا بستانکار را انتخاب کن.";return}
     if(openType!=="none"&&!(openAmount>0)){gi("ce").textContent="مبلغ مانده قبلی را وارد کن.";return}
-    var o={name:n,phone:gi("cp").value.trim(),addr:gi("ca").value.trim(),note:gi("cm").value.trim(),openingBalance:openType==="debit"?openAmount:openType==="credit"?-openAmount:0};
+    var o={name:n,phone:gi("cp").value.trim(),addr:gi("ca").value.trim(),note:gi("cm").value.trim(),openingReason:(gi("copen-type").value!=="none"&&gi("copen-reason"))?gi("copen-reason").value.trim():"",openingBalance:openType==="debit"?openAmount:openType==="credit"?-openAmount:0};
     if(ced){for(var k in o)ced[k]=o[k];ced=null}else{o.id=uid();S.customers.push(o)}
     save();rC();return;
   }
@@ -929,7 +930,7 @@ function rDashboard(){
   var low=[];
   var codes=activeCodes();for(var zi=0;zi<codes.length;zi++){var z=codes[zi];var sm=S.meta[z]||{},st=stockNow(z);if(sm.min!=null&&st!=null&&st<=+sm.min)low.push({code:z,stock:st,min:+sm.min})}
   h+=low.length?low.map(function(x){return '<div class="cd t"><span>'+esc(label(x.code))+' · موجودی '+fa(x.stock)+' (حداقل '+fa(x.min)+')</span><b class="due">نیاز به تأمین</b></div>'}).join(""):'<div class="empty">برای هشدار، حداقل موجودی کالاها را در بخش کالاها تعیین کن؛ در حال حاضر هشدار فعالی نیست.</div>';
-  h+='<h2>خروجی و پشتیبان</h2><div class="cd"><div class="m">پشتیبان JSON شامل تمام اطلاعات است. CSV را می‌توان با Excel باز کرد.</div><div class="bar" style="flex-wrap:wrap"><button data-a="backup-download">دانلود پشتیبان JSON</button><button data-a="csv-sales">خروجی فروش CSV</button><button data-a="csv-stock">خروجی انبار CSV</button><button data-a="csv-exp">خروجی هزینه‌ها CSV</button></div><div class="m">آخرین تغییرات نیز به‌صورت خودکار در حافظه مرورگر ذخیره می‌شود؛ با این حال پشتیبان JSON را مرتباً روی دستگاه دیگری هم نگه دار.</div></div>';
+  h+='<h2>خروجی و پشتیبان</h2><div class="cd"><div class="m">پشتیبان JSON شامل تمام اطلاعات است. CSV را می‌توان با Excel باز کرد.</div><div class="bar" style="flex-wrap:wrap"><button class="p" data-a="backup-share">اشتراک‌گذاری پشتیبان</button><button data-a="backup-download">دانلود پشتیبان JSON</button><button data-a="csv-sales">خروجی فروش CSV</button><button data-a="csv-stock">خروجی انبار CSV</button><button data-a="csv-exp">خروجی هزینه‌ها CSV</button></div><div class="m" id="bkmsg" style="margin-top:6px"></div><div class="m">آخرین تغییرات نیز به‌صورت خودکار در حافظه مرورگر ذخیره می‌شود؛ با این حال پشتیبان JSON را مرتباً روی دستگاه دیگری هم نگه دار.</div></div>';
   h+=restoreHTML();main.innerHTML=h;
 }
 function downloadText(name,content,type){
@@ -1127,7 +1128,7 @@ function rDashboard(){
   var low=[];
   var codes=activeCodes();for(var zi=0;zi<codes.length;zi++){var z=codes[zi];var sm=S.meta[z]||{},st=stockNow(z);if(sm.min!=null&&st!=null&&st<=+sm.min)low.push({code:z,stock:st,min:+sm.min})}
   h+=low.length?low.map(function(x){return '<div class="cd t"><span>'+esc(label(x.code))+' · موجودی '+fa(x.stock)+' (حداقل '+fa(x.min)+')</span><b class="due">نیاز به تأمین</b></div>'}).join(""):'<div class="empty">برای هشدار، حداقل موجودی کالاها را در بخش کالاها تعیین کن؛ در حال حاضر هشدار فعالی نیست.</div>';
-  h+='<h2>خروجی و پشتیبان</h2><div class="cd"><div class="m">پشتیبان JSON شامل تمام اطلاعات است. CSV را می‌توان با Excel باز کرد.</div><div class="bar" style="flex-wrap:wrap"><button data-a="backup-download">دانلود پشتیبان JSON</button><button data-a="csv-sales">خروجی فروش CSV</button><button data-a="csv-stock">خروجی انبار CSV</button><button data-a="csv-exp">خروجی هزینه‌ها CSV</button></div><div class="m">آخرین تغییرات نیز به‌صورت خودکار در حافظه مرورگر ذخیره می‌شود؛ با این حال پشتیبان JSON را مرتباً روی دستگاه دیگری هم نگه دار.</div></div>';
+  h+='<h2>خروجی و پشتیبان</h2><div class="cd"><div class="m">پشتیبان JSON شامل تمام اطلاعات است. CSV را می‌توان با Excel باز کرد.</div><div class="bar" style="flex-wrap:wrap"><button class="p" data-a="backup-share">اشتراک‌گذاری پشتیبان</button><button data-a="backup-download">دانلود پشتیبان JSON</button><button data-a="csv-sales">خروجی فروش CSV</button><button data-a="csv-stock">خروجی انبار CSV</button><button data-a="csv-exp">خروجی هزینه‌ها CSV</button></div><div class="m" id="bkmsg" style="margin-top:6px"></div><div class="m">آخرین تغییرات نیز به‌صورت خودکار در حافظه مرورگر ذخیره می‌شود؛ با این حال پشتیبان JSON را مرتباً روی دستگاه دیگری هم نگه دار.</div></div>';
   h+=restoreHTML();main.innerHTML=h;
 }
 function downloadText(name,content,type){
@@ -1250,10 +1251,10 @@ function showCustomerLedger(id){
   if(LID!==id){LID=id;LN=15}
   var c=cust(id);if(!c)return;var X=ix(),d=custDue(id);
   var h='<button data-a="ledger-back">→ بازگشت به مشتریان</button>'
-  +'<div class="cd"><h2 style="margin-top:0">'+esc(c.name)+'</h2><div class="m">'+(c.phone?esc(c.phone)+' · ':"")+'مانده حساب فعلی</div><b class="'+(d>0?"due":"ok")+'" style="font-size:24px">'+(d>0?"بدهکار: "+money(d):d<0?"بستانکار: "+money(-d):"تسویه")+'</b></div>'
+  +'<div class="cd"><h2 style="margin-top:0">'+esc(c.name)+'</h2><div class="m">'+(c.phone?esc(c.phone)+' · ':"")+'مانده حساب فعلی</div>'+(c.openingReason?'<div class="m">دلیل بدهی قبلی: '+esc(c.openingReason)+'</div>':'')+'<b class="'+(d>0?"due":"ok")+'" style="font-size:24px">'+(d>0?"بدهکار: "+money(d):d<0?"بستانکار: "+money(-d):"تسویه")+'</b></div>'
   +'<div class="cd"><h2 style="margin-top:0">ثبت پرداخت جدید</h2><div class="m">هر زمان مشتری مبلغی پرداخت کرد (امروز یا ماه‌های بعد) همین‌جا ثبت کن؛ مبلغ از قدیمی‌ترین بدهی کم می‌شود.</div><div class="g2"><div><div class="lbl">تاریخ</div><input id="cpd" value="'+today()+'" inputmode="numeric"></div><div><div class="lbl">مبلغ (تومان)</div><input id="cpa" inputmode="numeric" value="'+(d>0?d:"")+'"></div></div><div class="lbl">توضیح (اختیاری)</div><input id="cpn" placeholder="مثلاً کارت به کارت، چک، نقد"><div class="m" id="cpe" style="color:var(--red);margin:6px 0"></div><button class="p" data-a="cpay" data-id="'+id+'" style="width:100%">ثبت پرداخت</button></div>';
   var E=[];
-  if(+c.openingBalance)E.push({d:"",t:"مانده قبلی",a:+c.openingBalance});
+  if(+c.openingBalance)E.push({d:"",t:"مانده قبلی"+(c.openingReason?" — "+c.openingReason:""),a:+c.openingBalance});
   (X.by[id]||[]).forEach(function(s){E.push({d:s.date,t:"فاکتور فروش",a:tot(s)});if(s.paid)E.push({d:s.date,t:"پرداخت هنگام فروش",a:-s.paid});(s.pays||[]).forEach(function(p){if(!p.pid)E.push({d:p.date,t:"پرداخت روی فاکتور",a:-p.amt})})});
   S.cpays.forEach(function(p){if(p.cid===id)E.push({d:p.date,t:"دریافت وجه"+(p.note?" — "+p.note:""),a:-p.amt,pid:p.id})});
   E.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
@@ -1455,7 +1456,7 @@ function autoBk(){
 }
 function restoreHTML(){
   setTimeout(loadAutoBk,0);
-  return installHTML()+'<h2>بازیابی از پشتیبان</h2><div class="cd"><div class="m">اگر اطلاعات از بین رفت یا می‌خواهی روی کامپیوتر دیگری ادامه بدهی، فایل پشتیبان JSON را انتخاب کن. قبل از جایگزینی، یک نسخه از اطلاعات فعلی هم خودکار دانلود می‌شود.</div><input type="file" id="rbf" accept=".json,application/json" hidden><button class="p" data-a="rb-pick" style="margin-top:8px">انتخاب فایل پشتیبان…</button><div id="rbp"></div><div class="m" style="margin-top:14px"><b>پشتیبان‌های خودکار همین مرورگر</b> (آخرین ۷ روز؛ نسخه اول هر روز)</div><div id="abk" class="bar" style="flex-wrap:wrap;margin-top:6px"><span class="m">در حال خواندن…</span></div></div>';
+  return installHTML()+'<h2>بازیابی از پشتیبان</h2><div class="cd"><div class="m">اگر اطلاعات از بین رفت یا می‌خواهی روی کامپیوتر دیگری ادامه بدهی، فایل پشتیبان JSON را انتخاب کن. قبل از جایگزینی، یک نسخه از اطلاعات فعلی هم خودکار دانلود می‌شود.</div><input type="file" id="rbf" accept=".json,.txt,application/json,text/plain" hidden><button class="p" data-a="rb-pick" style="margin-top:8px">انتخاب فایل پشتیبان…</button><div id="rbp"></div><div class="m" style="margin-top:14px"><b>پشتیبان‌های خودکار همین مرورگر</b> (آخرین ۷ روز؛ نسخه اول هر روز)</div><div id="abk" class="bar" style="flex-wrap:wrap;margin-top:6px"><span class="m">در حال خواندن…</span></div></div>';
 }
 function loadAutoBk(){
   var el=gi("abk");if(!el)return;
@@ -1535,6 +1536,19 @@ async function pwaCheck(){
   el.innerHTML=o.join("<br>")+(DEFER?"":"<br><span class='m'>اگر همه ✅ هستند و آخری ❌ است، یک بار صفحه را ببندید و دوباره باز کنید و ۳۰ ثانیه صبر کنید. اگر مورد ❌ دیگری هست، آن فایل روی گیت‌هاب نیست.</span>");
 }
 main.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.a==="pwa-check"){e.stopImmediatePropagation();pwaCheck()}},true);
+/* ---- اشتراک‌گذاری پشتیبان ---- */
+async function shareBackup(){
+  var msg=gi("bkmsg"),name="backup-block-nassaji-"+today().replace(/\//g,"-")+".json",txt=JSON.stringify(S),f;
+  try{f=new File([txt],name,{type:"application/json"})}catch(e){f=null}
+  try{
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+      await navigator.share({files:[f],title:"پشتیبان حسابداری بلوک سبک نساجی",text:"فایل پشتیبان "+today()});
+      if(msg)msg.textContent="✅ فایل پشتیبان برای اشتراک‌گذاری آماده شد.";return;
+    }
+  }catch(e){if(e&&e.name==="AbortError")return}
+  try{downloadText(name,txt,"application/json");if(msg)msg.textContent="اشتراک‌گذاری فایل در این مرورگر پشتیبانی نمی‌شود؛ فایل پشتیبان دانلود شد. آن را از پوشه دانلودها بفرست."}catch(e){if(msg)msg.textContent="❌ ساخت فایل پشتیبان ممکن نشد."}
+}
+main.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.a==="backup-share"){e.stopImmediatePropagation();shareBackup()}},true);
 var openItem=-1;
 main.addEventListener("click",function(e){if(e.target.classList&&e.target.classList.contains("ov")){openItem=-1;rG(cur);e.stopImmediatePropagation()}},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&tab==="p"&&cur>=0&&openItem>=0){openItem=-1;rG(cur)}});
